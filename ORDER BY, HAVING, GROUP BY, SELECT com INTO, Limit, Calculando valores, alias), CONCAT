@@ -1,0 +1,456 @@
+atividade1
+
+SELECT
+    ProductName AS Produto,
+    Price AS Preco,
+    Price * 2 AS Dobro_Preco
+FROM Products
+LIMIT 10;
+
+atividade2
+
+SELECT
+    CONCAT('O produto ', ProductName, ' custa ', Price, ' euros') AS Descricao
+FROM Products
+ORDER BY Price
+LIMIT 5;
+
+atividade3
+
+SELECT
+    OrderDetailID AS ID_Detalhe,
+    Quantity AS Quantidade,
+    Quantity * 10 AS Valor_Total
+FROM OrderDetails
+LIMIT 15;
+
+atividade4
+
+SELECT
+    CONCAT(FirstName, ' ', LastName, ' - Funcionário Senai') AS Funcionario
+FROM Employees
+LIMIT 3;
+
+atividade5
+
+SELECT
+    ProductName AS Produto,
+    Price AS Preco,
+    Price * 0.85 AS Preco_Com_Desconto
+FROM Products
+ORDER BY Price DESC
+LIMIT 8;
+
+atividade6
+
+SELECT
+    CONCAT(CustomerName, ' - ', City) AS Cliente_Cidade
+FROM Customers
+ORDER BY CustomerName
+LIMIT 12;
+
+atividade7
+
+SELECT
+    OrderDetailID AS ID_Detalhe,
+    Quantity AS Quantidade,
+    100 - Quantity AS Diferenca
+FROM OrderDetails
+LIMIT 20;
+
+atividade8
+
+SELECT
+    CONCAT(CategoryName, ' - ', Description) AS Categoria_Descricao
+FROM Categories
+LIMIT 5;
+
+atividade9
+
+SELECT
+    SupplierName AS Fornecedor,
+    ProductName AS Produto,
+    Price * 50 AS Custo_50_Unidades
+FROM Suppliers
+JOIN Products
+ON Suppliers.SupplierID = Products.SupplierID
+LIMIT 10;
+
+atividade10
+
+SELECT
+    CONCAT(Address, ', ', City, ' - ', PostalCode) AS Morada_Completa
+FROM Customers
+LIMIT 25;
+
+atividade11
+
+SELECT
+    City AS Cidade,
+    COUNT(*) AS Total_Clientes
+FROM Customers
+GROUP BY City
+ORDER BY Total_Clientes DESC
+LIMIT 5;
+
+atividade12
+
+SELECT
+    CategoryID AS ID_Categoria,
+    COUNT(*) AS Total_Produtos
+FROM Products
+GROUP BY CategoryID
+LIMIT 3;
+
+atividade13
+
+SELECT
+    EmployeeID AS ID_Funcionario,
+    COUNT(*) AS Total_Encomendas
+FROM Orders
+GROUP BY EmployeeID
+ORDER BY Total_Encomendas DESC
+LIMIT 5;
+
+atividade14
+
+SELECT
+    Country AS Pais,
+    COUNT(*) AS Total_Fornecedores
+FROM Suppliers
+GROUP BY Country
+LIMIT 10;
+
+atividade15
+
+SELECT
+    OrderID AS ID_Encomenda,
+    COUNT(DISTINCT ProductID) AS Produtos_Diferentes
+FROM OrderDetails
+GROUP BY OrderID
+LIMIT 15;
+
+atividade16
+
+SELECT
+    City AS Cidade,
+    COUNT(*) AS Total_Transportadoras
+FROM Shippers
+GROUP BY City
+LIMIT 2;
+
+atividade17
+
+SELECT
+    SupplierID AS ID_Fornecedor,
+    COUNT(*) AS Total_Produtos
+FROM Products
+GROUP BY SupplierID
+LIMIT 5;
+
+atividade18
+
+SELECT
+    OrderDate AS Data_Encomenda,
+    COUNT(*) AS Total_Encomendas
+FROM Orders
+GROUP BY OrderDate
+ORDER BY Total_Encomendas DESC
+LIMIT 10;
+
+atividade19
+
+SELECT
+    PostalCode AS Codigo_Postal,
+    COUNT(*) AS Total_Clientes
+FROM Customers
+GROUP BY PostalCode
+LIMIT 8;
+
+atividade20
+
+SELECT
+    COUNT(DISTINCT CategoryID) AS Total_Categorias
+FROM Products;
+
+atividade21
+
+SELECT
+    Country AS Pais,
+    COUNT(*) AS Total_Clientes
+FROM Customers
+GROUP BY Country
+HAVING COUNT(*) > 5;
+
+atividade22
+
+SELECT
+    EmployeeID AS ID_Funcionario,
+    COUNT(*) AS Total_Encomendas
+FROM Orders
+GROUP BY EmployeeID
+HAVING COUNT(*) > 10;
+
+atividade23
+
+SELECT
+    CategoryID AS ID_Categoria,
+    COUNT(*) AS Total_Produtos
+FROM Products
+GROUP BY CategoryID
+HAVING COUNT(*) > 12;
+
+atividade24
+
+SELECT
+    City AS Cidade,
+    COUNT(*) AS Total_Fornecedores
+FROM Suppliers
+GROUP BY City
+HAVING COUNT(*) = 2;
+
+atividade25
+
+SELECT
+    OrderID AS ID_Encomenda,
+    COUNT(DISTINCT ProductID) AS Produtos_Distintos
+FROM OrderDetails
+GROUP BY OrderID
+HAVING COUNT(DISTINCT ProductID) > 3;
+
+atividade26
+
+SELECT
+    City AS Cidade,
+    COUNT(*) AS Total_Clientes
+FROM Customers
+GROUP BY City
+HAVING COUNT(*) > 3;
+
+atividade27
+
+SELECT
+    SupplierID AS ID_Fornecedor,
+    COUNT(*) AS Total_Produtos
+FROM Products
+GROUP BY SupplierID
+HAVING COUNT(*) < 5;
+
+atividade28
+
+SELECT
+    COUNT(*) AS Total_Produtos
+FROM Products
+GROUP BY CategoryID
+HAVING COUNT(*) IN (
+    SELECT COUNT(*)
+    FROM Products
+    GROUP BY CategoryID
+    HAVING COUNT(*) > 1
+);
+
+atividade29
+
+SELECT
+    YEAR(BirthDate) AS Ano_Nascimento,
+    COUNT(*) AS Total_Funcionarios
+FROM Employees
+GROUP BY YEAR(BirthDate)
+HAVING COUNT(*) > 1;
+
+atividade30
+
+SELECT
+    Country AS Pais,
+    COUNT(*) AS Total_Transportadoras
+FROM Suppliers
+GROUP BY Country
+HAVING COUNT(*) > 1;
+
+atividade31
+
+SELECT *
+INTO TopClientes_Senai
+FROM Customers
+LIMIT 10;
+
+atividade32
+
+SELECT *
+INTO ProdutosCaros
+FROM Products
+WHERE Price > 50;
+
+atividade33
+
+SELECT *
+INTO BackupCategorias
+FROM Categories;
+
+atividade34
+
+SELECT
+    LastName AS Sobrenome,
+    FirstName AS Nome
+INTO EquipaVendas
+FROM Employees;
+
+atividade35
+
+SELECT *
+INTO EncomendasRecentes
+FROM Orders
+ORDER BY OrderDate DESC
+LIMIT 20;
+
+atividade36
+
+SELECT *
+INTO FornecedoresNacionais
+FROM Suppliers
+WHERE City = 'London';
+
+atividade37
+
+SELECT
+    ShipperName AS Transportadora,
+    Phone AS Telefone
+INTO ContactosTransporte
+FROM Shippers;
+
+atividade38
+
+SELECT *
+INTO DetalhesGrandes
+FROM OrderDetails
+WHERE Quantity > 50;
+
+atividade39
+
+SELECT
+    CustomerName AS Nome,
+    ContactName AS Contato
+INTO MailingList
+FROM Customers;
+
+atividade40
+
+SELECT *
+INTO ProdutosInativos
+FROM Products
+WHERE Price = 0
+   OR Price IS NULL;
+
+atividade41
+
+SELECT
+    CONCAT('Categoria Nº ', CategoryID) AS Categoria,
+    COUNT(*) AS Total_Produtos
+FROM Products
+GROUP BY CategoryID
+HAVING COUNT(*) > 5
+LIMIT 3;
+
+atividade42
+
+SELECT
+    OrderID AS ID_Encomenda,
+    SUM(Quantity) AS Total_Itens
+INTO ResumoEncomendas
+FROM OrderDetails
+GROUP BY OrderID;
+
+atividade43
+
+SELECT
+    CONCAT(FirstName, ' ', LastName) AS Funcionario
+INTO VeteranosSenai
+FROM Employees
+ORDER BY BirthDate
+LIMIT 5;
+
+atividade44
+
+SELECT
+    City AS Cidade,
+    COUNT(*) AS Total_Clientes
+INTO CidadesEstrategicas
+FROM Customers
+GROUP BY City
+HAVING COUNT(*) > 2
+LIMIT 5;
+
+atividade45
+
+SELECT
+    CONCAT(
+        'Produto: ',
+        ProductName,
+        ' IVA: ',
+        Price * 0.23
+    ) AS Informacao
+FROM Products
+LIMIT 15;
+
+atividade46
+
+SELECT
+    ProductID AS ID_Produto,
+    AVG(Quantity) AS Media_Quantidade
+FROM OrderDetails
+GROUP BY ProductID
+HAVING AVG(Quantity) > 20;
+
+atividade47
+
+SELECT
+    CONCAT(
+        SupplierName,
+        ' - ',
+        ContactName
+    ) AS Contato_Fornecedor
+INTO ContactosFornecedores
+FROM Suppliers
+LIMIT 10;
+
+atividade48
+
+SELECT
+    EmployeeID AS ID_Funcionario,
+    COUNT(*) AS Total_Encomendas,
+    COUNT(*) * 2 AS Total_Dobrado
+FROM Orders
+GROUP BY EmployeeID
+HAVING COUNT(*) * 2 > 50;
+
+atividade49
+
+SELECT
+    ShipperID AS ID_Transportadora,
+    COUNT(*) AS Total_Encomendas
+INTO ResumoTransportes
+FROM Orders
+GROUP BY ShipperID
+ORDER BY Total_Encomendas DESC
+LIMIT 2;
+
+atividade50
+
+SELECT
+    CONCAT(
+        Employees.FirstName,
+        ' ',
+        Employees.LastName
+    ) AS Funcionario,
+    COUNT(Orders.OrderID) AS Total_Encomendas
+INTO RelatorioFinal
+FROM Employees
+JOIN Orders
+    ON Employees.EmployeeID = Orders.EmployeeID
+GROUP BY
+    Employees.EmployeeID,
+    Employees.FirstName,
+    Employees.LastName
+HAVING COUNT(Orders.OrderID) > 5
+ORDER BY Total_Encomendas DESC
+LIMIT 3;
